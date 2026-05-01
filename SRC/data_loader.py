@@ -47,7 +47,7 @@ Applications include image recognition, speech processing, and recommendation sy
             f.write(content)
     print("✅ Sample text files created!")
 
-def load_documents(filepath: Path, filepath_pdf: Path, filepath_excel: Path):
+def load_documents(filepath: Path, filepath_pdf: Path, filepath_excel: Path, web_urls: list = None) -> list:
     # Text documents
     text_loader = DirectoryLoader(filepath, glob="**/*.txt", loader_cls=TextLoader, loader_kwargs={'encoding': 'utf-8'}, show_progress=False)
     documents = text_loader.load()
@@ -61,8 +61,10 @@ def load_documents(filepath: Path, filepath_pdf: Path, filepath_excel: Path):
     excel_doc = excel_loader.load()
 
     # Web documents
-    web_loader = WebBaseLoader("https://docs.langchain.com/oss/python/integrations/document_loaders/web_base")
-    web_doc = web_loader.load()
+    web_doc = []
+    if web_urls:
+        web_loader = WebBaseLoader(web_urls)
+        web_doc = web_loader.load()
 
     all_docs = documents + pdf_doc + excel_doc + web_doc
     print(f"Total documents loaded: {len(all_docs)}")
