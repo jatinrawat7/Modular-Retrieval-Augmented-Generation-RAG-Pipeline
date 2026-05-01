@@ -1,5 +1,8 @@
 # Modular Retrieval-Augmented Generation (RAG) Pipeline
 
+![Python](https://img.shields.io/badge/Python-3.8+-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+
 This project implements a modular, locally-run Retrieval-Augmented Generation (RAG) pipeline. It is designed to ingest multiple document formats, process and chunk the text, generate dense vector embeddings, and retrieve highly relevant context based on user queries.
 
 By cleanly segregating the pipeline into functional components, this project serves as a highly scalable and maintainable foundation for building advanced AI and Large Language Model (LLM) applications.
