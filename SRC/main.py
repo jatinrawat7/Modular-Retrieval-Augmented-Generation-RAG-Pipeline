@@ -62,7 +62,13 @@ def query_loop(embedding_manager, vector_store):
         results = retriever.retrieve(query=query_input, top_k=3, score_threshold=0.5)
         
         print("\n--- Retrieved Documents ---")
-        print(f"Below is the retrieved documents for the query: '{query_input}'\n {results['documents'] if results.get('documents') else 'No documents retrieved.'}")
+        if results:
+            for i, result in enumerate(results, 1):
+                print(f"{i}. Document: {result['document']}")
+                print(f"   Similarity Score: {result['similarity_score']}")
+                print(f"   Metadata: {result['metadata']}\n")
+        else:
+            print("No documents retrieved.")
 
 if __name__ == "__main__":
     embedding_manager, vector_store = None, None
